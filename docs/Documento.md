@@ -167,8 +167,7 @@ classDiagram
 
 ## 4. Uso de la Programación Orientada a Objetos
 
-- **Clases y objetos:** el sistema tiene 12 tipos (10 clases y 2 interfaces). En `Main`
-  se crean objetos de cada uno a partir de los datos de prueba y de lo que ingresa el usuario.
+- **Clases y objetos:** el sistema tiene 12 tipos (10 clases y 2 interfaces). `Main` crea la `Tienda`, los productos (`Electronico`, `Alimento` y `Ropa`), los clientes y las ventas; `Venta` crea cada `DetalleVenta`. `Producto` y las interfaces no se instancian: se usan como tipos de referencia.
 - **Encapsulamiento:** todos los atributos son `private` y se accede a ellos con
   getters y setters. Los setters validan los datos (por ejemplo, precio o stock
   negativos lanzan una excepción). `Tienda` y `Venta` devuelven copias de sus
