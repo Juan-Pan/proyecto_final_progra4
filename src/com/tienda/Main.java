@@ -1,7 +1,6 @@
 package com.tienda;
 
 import com.tienda.excepciones.StockInsuficienteException;
-import com.tienda.interfaces.Gravable;
 import com.tienda.modelo.Alimento;
 import com.tienda.modelo.Cliente;
 import com.tienda.modelo.Electronico;
@@ -34,7 +33,6 @@ public class Main {
                     case 7 -> verFactura();
                     case 8 -> reabastecer();
                     case 9 -> tienda.mostrarReporte();
-                    case 10 -> demostracionPolimorfismo();
                     case 0 -> System.out.println("\nGracias por usar el sistema. Hasta pronto!");
                     default -> System.out.println("Opcion no valida.");
                 }
@@ -55,7 +53,6 @@ public class Main {
         System.out.println(" 7. Ver factura de una venta");
         System.out.println(" 8. Reabastecer stock");
         System.out.println(" 9. Reporte general");
-        System.out.println("10. Demostracion de polimorfismo");
         System.out.println(" 0. Salir");
     }
 
@@ -173,23 +170,6 @@ public class Main {
         int cantidad = leerEntero("Unidades a agregar: ");
         producto.aumentarStock(cantidad);
         System.out.println("Stock actualizado:\n" + producto.mostrarInfo());
-    }
-
-    private static void demostracionPolimorfismo() {
-        System.out.println("\n--- POLIMORFISMO EN TIEMPO DE EJECUCION ---");
-        System.out.println("Todos se recorren como 'Producto', pero cada uno calcula su precio a su manera:\n");
-        for (Producto p : tienda.getProductos()) {
-            System.out.printf("%-12s %-20s base $%,11.2f -> venta $%,11.2f (%s)%n",
-                    p.getCategoria(), p.getNombre(), p.getPrecioBase(),
-                    p.calcularPrecioVenta(), p.getClass().getSimpleName());
-        }
-
-        System.out.println("\nUsando la interfaz Gravable para calcular impuestos:\n");
-        for (Producto p : tienda.getProductos()) {
-            Gravable g = p;
-            System.out.printf("%-20s IVA %2.0f%% = $%,10.2f%n",
-                    p.getNombre(), g.getPorcentajeImpuesto() * 100, g.calcularImpuesto());
-        }
     }
 
     private static void cargarDatosDePrueba() {

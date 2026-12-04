@@ -187,7 +187,7 @@ classDiagram
   se llama a `calcularPrecioVenta()` sobre una referencia `Producto`, y Java decide
   en tiempo de ejecución qué versión usar según el objeto real. Lo mismo pasa con
   `mostrarLista(List<? extends Mostrable>)`, que sirve para productos, clientes o
-  alimentos. La opción 10 del menú lo muestra en pantalla.
+  alimentos.
 
 ## 5. Funcionalidades
 
