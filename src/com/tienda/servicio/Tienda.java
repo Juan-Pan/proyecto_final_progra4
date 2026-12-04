@@ -9,12 +9,7 @@ import com.tienda.modelo.Venta;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Administra los productos, clientes y ventas de la tienda.
- * Contiene las operaciones lógicas del sistema (reportes y totales).
- */
 public class Tienda {
-
     private static final int STOCK_MINIMO = 5;
 
     private String nombre;
@@ -28,8 +23,6 @@ public class Tienda {
         this.clientes = new ArrayList<>();
         this.ventas = new ArrayList<>();
     }
-
-    // ================= Agregar registros =================
 
     public void agregarProducto(Producto producto) {
         if (buscarProducto(producto.getCodigo()) != null) {
@@ -52,8 +45,6 @@ public class Tienda {
         ventas.add(venta);
     }
 
-    // ================= Búsquedas =================
-
     public Producto buscarProducto(String codigo) {
         for (Producto p : productos) {
             if (p.getCodigo().equalsIgnoreCase(codigo)) {
@@ -72,12 +63,6 @@ public class Tienda {
         return null;
     }
 
-    // ================= Mostrar información =================
-
-    /**
-     * Muestra cualquier lista de objetos Mostrable.
-     * Polimorfismo: cada objeto ejecuta su propia versión de mostrarInfo().
-     */
     public void mostrarLista(String titulo, List<? extends Mostrable> elementos) {
         System.out.println("\n--- " + titulo + " (" + elementos.size() + ") ---");
         if (elementos.isEmpty()) {
@@ -108,8 +93,6 @@ public class Tienda {
         }
     }
 
-    // ================= Operaciones lógicas =================
-
     public double calcularTotalVendido() {
         double total = 0;
         for (Venta v : ventas) {
@@ -126,10 +109,6 @@ public class Tienda {
         return total;
     }
 
-    /**
-     * Valor del inventario a precio final. Cada producto calcula su
-     * precio de forma distinta (polimorfismo en tiempo de ejecución).
-     */
     public double calcularValorInventario() {
         double total = 0;
         for (Producto p : productos) {
@@ -199,8 +178,6 @@ public class Tienda {
         mostrarLista("STOCK BAJO (<= " + STOCK_MINIMO + " unidades)", getProductosConStockBajo());
         mostrarLista("ALIMENTOS POR VENCER", getAlimentosPorVencer());
     }
-
-    // ================= Getters =================
 
     public String getNombre() {
         return nombre;

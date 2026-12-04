@@ -1,12 +1,6 @@
 package com.tienda.modelo;
 
-/**
- * Línea de una venta: un producto y la cantidad vendida.
- * Guarda los precios del momento de la venta para que no
- * cambien si luego se modifica el producto.
- */
 public class DetalleVenta {
-
     private Producto producto;
     private int cantidad;
     private double precioUnitario;
@@ -18,7 +12,6 @@ public class DetalleVenta {
         }
         this.producto = producto;
         this.cantidad = cantidad;
-        // Polimorfismo: cada subclase de Producto calcula su propio precio e impuesto
         this.precioUnitario = producto.calcularPrecioVenta();
         this.impuestoUnitario = producto.calcularImpuesto();
     }

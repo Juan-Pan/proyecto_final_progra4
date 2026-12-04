@@ -1,11 +1,6 @@
 package com.tienda.modelo;
 
-/**
- * Producto alimenticio. Tiene IVA reducido (5%) y, si está
- * próximo a vencer, se vende con un 30% de descuento.
- */
 public class Alimento extends Producto {
-
     private static final double IVA = 0.05;
     private static final double DESCUENTO_POR_VENCER = 0.30;
     private static final int DIAS_ALERTA_VENCIMIENTO = 5;

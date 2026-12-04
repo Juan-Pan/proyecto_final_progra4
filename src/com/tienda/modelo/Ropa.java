@@ -1,11 +1,6 @@
 package com.tienda.modelo;
 
-/**
- * Prenda de vestir. Las tallas grandes (XL y XXL) tienen
- * un recargo del 10% por uso de más material.
- */
 public class Ropa extends Producto {
-
     private static final double IVA = 0.19;
     private static final double RECARGO_TALLA_GRANDE = 0.10;
 

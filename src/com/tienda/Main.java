@@ -12,12 +12,7 @@ import com.tienda.servicio.Tienda;
 
 import java.util.Scanner;
 
-/**
- * Programa principal. Permite probar todas las funcionalidades
- * del sistema mediante un menú por consola.
- */
 public class Main {
-
     private static final Scanner sc = new Scanner(System.in);
     private static final Tienda tienda = new Tienda("Tienda Central");
 
@@ -63,8 +58,6 @@ public class Main {
         System.out.println("10. Demostracion de polimorfismo");
         System.out.println(" 0. Salir");
     }
-
-    // ================= Opciones del menú =================
 
     private static void agregarProducto() {
         System.out.println("\nTipo de producto: 1) Electronico  2) Alimento  3) Ropa");
@@ -182,10 +175,6 @@ public class Main {
         System.out.println("Stock actualizado:\n" + producto.mostrarInfo());
     }
 
-    /**
-     * Muestra cómo una misma referencia de tipo Producto (o Gravable)
-     * ejecuta métodos distintos según el objeto real.
-     */
     private static void demostracionPolimorfismo() {
         System.out.println("\n--- POLIMORFISMO EN TIEMPO DE EJECUCION ---");
         System.out.println("Todos se recorren como 'Producto', pero cada uno calcula su precio a su manera:\n");
@@ -202,8 +191,6 @@ public class Main {
                     p.getNombre(), g.getPorcentajeImpuesto() * 100, g.calcularImpuesto());
         }
     }
-
-    // ================= Datos iniciales =================
 
     private static void cargarDatosDePrueba() {
         tienda.agregarProducto(new Electronico("E01", "Portatil Lenovo", 2_500_000, 8, "Lenovo", 12));
@@ -232,8 +219,6 @@ public class Main {
             System.out.println("Error cargando datos de prueba: " + e.getMessage());
         }
     }
-
-    // ================= Lectura segura de datos =================
 
     private static String leerTextoOpcional(String mensaje) {
         System.out.print(mensaje);

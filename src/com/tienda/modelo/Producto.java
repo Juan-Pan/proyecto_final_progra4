@@ -3,13 +3,7 @@ package com.tienda.modelo;
 import com.tienda.interfaces.Gravable;
 import com.tienda.interfaces.Mostrable;
 
-/**
- * Clase abstracta que representa un producto de la tienda.
- * Define los atributos comunes y obliga a las clases hijas
- * a implementar cómo se calcula su precio y su categoría.
- */
 public abstract class Producto implements Mostrable, Gravable {
-
     private String codigo;
     private String nombre;
     private double precioBase;
@@ -22,29 +16,15 @@ public abstract class Producto implements Mostrable, Gravable {
         setStock(stock);
     }
 
-    // ---------- Métodos abstractos ----------
-
-    /**
-     * Precio de venta de una unidad antes de impuestos.
-     * Cada tipo de producto lo calcula de forma diferente.
-     */
     public abstract double calcularPrecioVenta();
 
-    /**
-     * Nombre de la categoría del producto.
-     */
     public abstract String getCategoria();
-
-    // ---------- Métodos concretos ----------
 
     @Override
     public double calcularImpuesto() {
         return calcularPrecioVenta() * getPorcentajeImpuesto();
     }
 
-    /**
-     * Precio final de una unidad incluyendo impuestos.
-     */
     public double calcularPrecioFinal() {
         return calcularPrecioVenta() + calcularImpuesto();
     }
@@ -78,8 +58,6 @@ public abstract class Producto implements Mostrable, Gravable {
     public String toString() {
         return mostrarInfo();
     }
-
-    // ---------- Getters y setters ----------
 
     public String getCodigo() {
         return codigo;

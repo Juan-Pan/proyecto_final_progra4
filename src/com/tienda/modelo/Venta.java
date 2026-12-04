@@ -8,12 +8,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Venta realizada a un cliente. Contiene varios detalles
- * y calcula subtotal, impuestos, descuento y total.
- */
 public class Venta implements Mostrable {
-
     private static final DateTimeFormatter FORMATO_FECHA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -31,9 +26,6 @@ public class Venta implements Mostrable {
         this.detalles = new ArrayList<>();
     }
 
-    /**
-     * Agrega un producto a la venta y descuenta el stock.
-     */
     public void agregarProducto(Producto producto, int cantidad) throws StockInsuficienteException {
         if (!producto.hayStock(cantidad)) {
             throw new StockInsuficienteException(producto.getNombre(), producto.getStock(), cantidad);

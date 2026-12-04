@@ -1,11 +1,6 @@
 package com.tienda.modelo;
 
-/**
- * Producto electrónico. Su precio aumenta según los meses
- * de garantía que incluye (1% del precio base por cada mes).
- */
 public class Electronico extends Producto {
-
     private static final double IVA = 0.19;
     private static final double RECARGO_POR_MES = 0.01;
 

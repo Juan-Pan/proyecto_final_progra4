@@ -2,12 +2,7 @@ package com.tienda.modelo;
 
 import com.tienda.interfaces.Mostrable;
 
-/**
- * Cliente de la tienda. Los clientes frecuentes reciben
- * un descuento sobre el total de sus compras.
- */
 public class Cliente implements Mostrable {
-
     private static final double DESCUENTO_FRECUENTE = 0.10;
 
     private String cedula;
@@ -22,9 +17,6 @@ public class Cliente implements Mostrable {
         this.frecuente = frecuente;
     }
 
-    /**
-     * Porcentaje de descuento que le corresponde al cliente.
-     */
     public double getPorcentajeDescuento() {
         return frecuente ? DESCUENTO_FRECUENTE : 0.0;
     }
